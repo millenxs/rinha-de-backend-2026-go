@@ -1,0 +1,8 @@
+.env
+.DS_Store
+bin/
+dist/
+tmp/
+*.test
+*.out
+resources/references.json.gz
