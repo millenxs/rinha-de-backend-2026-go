@@ -7,7 +7,11 @@ Fraud detection API for Rinha de Backend 2026.
 This project can be built and tested through Docker:
 
 ```sh
+# bash/zsh
 docker run --rm -v "$PWD:/app" -w /app golang:1.24-alpine go test ./...
+
+# PowerShell
+docker run --rm -v "${PWD}:/app" -w /app golang:1.24-alpine go test ./...
 ```
 
 ## API
