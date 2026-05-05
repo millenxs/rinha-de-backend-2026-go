@@ -42,7 +42,10 @@ func (s *Server) fraudScore(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid payload", http.StatusBadRequest)
 		return
 	}
-	score := s.app.Index.FraudScore(vec)
+	score, ok := s.app.Index.FraudScore(r.Context(), vec)
+	if !ok {
+		return
+	}
 
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(domain.FraudResponse{

@@ -19,6 +19,8 @@ services:
     environment:
       RESOURCE_DIR: /app/resources
       ADDR: :8080
+    volumes:
+      - ./resources/references.json.gz:/app/resources/references.json.gz:ro
     deploy:
       resources:
         limits:
@@ -30,6 +32,8 @@ services:
     environment:
       RESOURCE_DIR: /app/resources
       ADDR: :8080
+    volumes:
+      - ./resources/references.json.gz:/app/resources/references.json.gz:ro
     deploy:
       resources:
         limits:

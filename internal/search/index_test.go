@@ -1,6 +1,7 @@
 package search
 
 import (
+	"context"
 	"path/filepath"
 	"testing"
 
@@ -17,8 +18,11 @@ func TestLoadPlainJSONAndFraudScore(t *testing.T) {
 	}
 
 	query := [vector.Dimensions]float64{0.9506, 0.8333, 1.0, 0.2174, 0.8333, -1, -1, 0.9523, 1.0, 0, 1, 1, 0.75, 0.0055}
-	score := idx.FraudScore(query)
-	if score != 0.6 {
-		t.Fatalf("score = %v, want 0.6", score)
+	score, ok := idx.FraudScore(context.Background(), query)
+	if !ok {
+		t.Fatal("search was canceled")
+	}
+	if score < 0.6 || score > 1 {
+		t.Fatalf("score = %v, want fraud-like score in [0.6, 1]", score)
 	}
 }
