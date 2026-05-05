@@ -15,7 +15,7 @@ func main() {
 	addr := getenv("ADDR", ":8080")
 
 	started := time.Now()
-	application, err := app.Load(resourceDir)
+	application, err := app.LoadForDev(resourceDir)
 	if err != nil {
 		log.Fatalf("load app: %v", err)
 	}

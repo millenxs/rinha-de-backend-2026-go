@@ -10,6 +10,7 @@ WORKDIR /app
 COPY --from=build /out/api /app/api
 COPY resources/mcc_risk.json /app/resources/mcc_risk.json
 COPY resources/normalization.json /app/resources/normalization.json
+COPY resources/example-references.json /app/resources/example-references.json
 ENV RESOURCE_DIR=/app/resources
 ENV ADDR=:8080
 EXPOSE 8080
